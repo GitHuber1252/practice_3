@@ -58,8 +58,11 @@ for model in laptops_by_char["Процессор (ГГц)"]:
 
 def get_normal(char):
     normal = []
-    for item in char:
-        normal.append([a / b for a, b in zip(item, char[0])])
+    for i, item in enumerate(char):
+        if i == len(char) -1:
+            normal.append([b / a for a, b in zip(item, char[0])])
+        
+        else: normal.append([a / b for a, b in zip(item, char[0])]) #Вес ноутбука теперь учитывается правильно
     return normal
 
 
@@ -77,6 +80,10 @@ def create_bar(name, values):
     plt.ylabel("Kту")
     plt.legend
     plt.show()
+y_lim =2
+
+def count_ylim(val):
+    return max(sum(val, [])) +0.1 #Определение радиуса диаграммы
 
 
 def create_radial(models, name, values):
@@ -94,7 +101,7 @@ def create_radial(models, name, values):
 
     ax.set_xticks(angles[:-1])
     ax.set_xticklabels(name, fontsize=10)
-    ax.set_ylim(0, 2)
+    ax.set_ylim(0, count_ylim(values))
 
     # Легенда и заголовок
     ax.legend(loc="upper right", bbox_to_anchor=(1.3, 1.0))
