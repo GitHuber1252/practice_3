@@ -1,5 +1,6 @@
+import matplotlib.pyplot as plt
+import numpy as np
 #сравнение ноутбуков по ключевым характеристикам
-
 laptops_by_char = {
     "Процессор (ГГц)": {
         "ASUS ROG Strix": 2.6,
@@ -39,4 +40,81 @@ laptops_by_char = {
     }
 }
 
+char =[]
+models =[]
+name_char =[]
+
+for key in laptops_by_char:
+    name_char.append(key)
+
+for model in laptops_by_char["Процессор (ГГц)"]:
+    models.append(model)
+    
+    row =[]
+    for char_name in laptops_by_char:
+        row.append(laptops_by_char[char_name][model])
+    
+    char.append(row)
+
+def get_normal(char):
+    normal = []
+    for i, item in enumerate(char):
+        if i == len(char) -1:
+            normal.append([b / a for a, b in zip(item, char[0])])
+        
+        else: normal.append([a / b for a, b in zip(item, char[0])]) #Вес ноутбука теперь учитывается правильно
+    return normal
+
+
+def get_quality(normal):
+    result = []
+    for item in normal:
+        result.append(round(sum(item) / len(item), 2))
+    return result
+
+
+
+def create_bar(name, values):
+    plt.bar(name, values)
+    plt.xlabel("Модель")
+    plt.ylabel("Kту")
+    plt.legend
+    plt.show()
+y_lim =2
+
+def count_ylim(val):
+    return max(sum(val, [])) +0.1 #Определение радиуса диаграммы
+
+
+def create_radial(models, name, values):
+
+    for item in values:
+        item += item[:1]
+
+    angles = np.linspace(0, 2 * np.pi, len(name), endpoint=False).tolist()
+    angles += angles[:1]
+
+    fig, ax = plt.subplots(figsize=(8, 8), subplot_kw=dict(projection="polar"))
+
+    for i in range(len(values)):
+        ax.plot(angles, values[i], "o-", linewidth=2, label=models[i])
+
+    ax.set_xticks(angles[:-1])
+    ax.set_xticklabels(name, fontsize=10)
+    ax.set_ylim(0, count_ylim(values))
+
+    # Легенда и заголовок
+    ax.legend(loc="upper right", bbox_to_anchor=(1.3, 1.0))
+    plt.title("Сравнение относительных характеристик", pad=20)
+    plt.show()
+
+
+data = get_quality(get_normal(char))
+create_bar(models, data)
+create_radial(models, name_char, get_normal(char))
+
+
+    
+
+    
 
